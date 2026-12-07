@@ -1,0 +1,29 @@
+{
+  "name": "savault-global",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Archive YouTube and the web into source-linked local Markdown.",
+  "author": "Dream Bridge Labs LLC <dreambridge1111@gmail.com>",
+  "bin": {
+    "savault": "./bin/savault.js",
+    "savault-global": "./bin/savault.js"
+  },
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "verify:cli": "node ./bin/savault.js --help",
+    "build:win": "node scripts/build-win.cjs",
+    "build:mac": "node scripts/build-mac.cjs"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "dependencies": {
+    "htmlparser2": "10.0.0",
+    "ipaddr.js": "2.2.0",
+    "undici": "7.29.1"
+  },
+  "devDependencies": {
+    "electron": "44.2.0"
+  }
+}

@@ -1,0 +1,139 @@
+name: Build Savault Global desktop archives
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Attach verified desktop archives to the v1.0.0 draft release
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  desktop:
+    if: github.repository == 'dreambridgelab/savault'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2022
+            target: win-x64
+            build: npm run build:win
+          - runner: macos-15
+            target: mac-arm64
+            build: npm run build:mac -- arm64
+          - runner: macos-15-intel
+            target: mac-x64
+            build: npm run build:mac -- x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run verify:cli
+      - run: ${{ matrix.build }}
+      - name: Open extracted macOS app CLI
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/savault-check"
+          ditto -x -k "dist/Savault-Global-${{ matrix.target }}.zip" "$RUNNER_TEMP/savault-check"
+          codesign --verify --deep --strict "$RUNNER_TEMP/savault-check/Savault Global/Savault Global.app"
+          "$RUNNER_TEMP/savault-check/Savault Global/savault" --help
+      - name: Open extracted Windows app CLI
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'savault-check'
+          Expand-Archive -LiteralPath 'dist/Savault-Global-win-x64.zip' -DestinationPath $stage
+          & (Join-Path $stage 'Savault Global/savault.cmd') --help
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Savault-Global-${{ matrix.target }}
+          if-no-files-found: error
+          path: |
+            dist/Savault-Global-${{ matrix.target }}.zip
+            dist/Savault-Global-${{ matrix.target }}.zip.sha256
+  draft-release:
+    needs: desktop
+    if: github.repository == 'dreambridgelab/savault' && inputs.publish_release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: savault-desktop-draft-v1.0.0
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Savault-Global-*
+          path: desktop-archives
+          merge-multiple: true
+      - name: Verify and attach desktop archives to the draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v1.0.0
+        run: |
+          set -euo pipefail
+          release_sha=$(git rev-parse HEAD)
+          [[ "$release_sha" == "$GITHUB_SHA" ]]
+          [[ "$(node -p "require('./package.json').version")" == "${TAG#v}" ]]
+          names=()
+          for target in win-x64 mac-arm64 mac-x64; do
+            archive="Savault-Global-$target.zip"
+            read -r expected recorded < "desktop-archives/$archive.sha256"
+            [[ "$expected" =~ ^[0-9a-f]{64}$ && "$recorded" == "$archive" ]]
+            actual=$(sha256sum "desktop-archives/$archive" | cut -d' ' -f1)
+            [[ "$actual" == "$expected" ]]
+            names+=("$archive" "$archive.sha256")
+          done
+          releases=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.0.0") | [.id,.draft,.target_commitish] | @tsv')
+          target_commit=''
+          if [[ -n "$releases" ]]; then
+            [[ "$(wc -l <<< "$releases")" -eq 1 ]]
+            IFS=$'\t' read -r release_id draft target_commit <<< "$releases"
+            [[ "$draft" == true ]]
+            [[ "$(gh api "repos/$GH_REPO/commits/$target_commit" --jq '.sha')" == "$release_sha" ]]
+          fi
+          remote_tag=$(git ls-remote --refs origin "refs/tags/$TAG")
+          if [[ -z "$remote_tag" ]]; then
+            if [[ -n "$releases" && "$target_commit" != "$release_sha" ]]; then
+              echo 'The existing untagged draft targets another revision.' >&2
+              exit 1
+            fi
+            gh api --method POST "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$release_sha" --silent
+          fi
+          git fetch --no-tags origin "refs/tags/$TAG"
+          if [[ "$(git rev-parse 'FETCH_HEAD^{commit}')" != "$release_sha" ]]; then
+            echo 'The release tag resolves to a different commit.' >&2
+            exit 1
+          fi
+          if [[ -z "$releases" ]]; then
+            gh release create "$TAG" --verify-tag --target "$release_sha" --draft --title "Savault Global $TAG" --notes 'Desktop archives. Add verified CLI and Skill downloads before publication.'
+          fi
+          [[ "$(gh release view "$TAG" --json isDraft --jq '.isDraft')" == true ]]
+          assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          mkdir -p "$RUNNER_TEMP/savault-draft-readback"
+          for name in "${names[@]}"; do
+            if ! grep -Fxq "$name" <<< "$assets"; then
+              gh release upload "$TAG" "desktop-archives/$name"
+            fi
+            gh release download "$TAG" --pattern "$name" --dir "$RUNNER_TEMP/savault-draft-readback"
+            cmp "desktop-archives/$name" "$RUNNER_TEMP/savault-draft-readback/$name"
+          done

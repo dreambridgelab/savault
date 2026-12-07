@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out/
+coverage/
+.local/
+.env*
+*.log
+HANDOFF.md
+.DS_Store
+*.tmp
+test-results/
+playwright-report/
+tests/
+scripts/test.cjs
+desktop/smoke-headless.cjs

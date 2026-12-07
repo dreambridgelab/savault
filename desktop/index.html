@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Savault Global · Vault workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></symbol><symbol id="i-vault" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3zM3 7V5h7l2 2h7v2"/></symbol><symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 4h16v12h-8l-5 4v-4H4zM8 9h8m-8 3h5"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-7 4-1 1a3.5 3.5 0 0 0 5 5l4-4a3.5 3.5 0 0 0 0-5m0 1 1-1a3.5 3.5 0 0 0-5-5L8 9a3.5 3.5 0 0 0 0 5"/></symbol></svg>
+  <aside class="rail">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Savault <small>GLOBAL</small></span></div>
+    <div class="rail-label">WORKSPACE</div>
+    <nav aria-label="Workspace sections">
+      <button type="button" class="nav active" data-tab="save" aria-current="page"><svg><use href="#i-save"/></svg>Save &amp; Sync</button>
+      <button type="button" class="nav" data-tab="vault"><svg><use href="#i-vault"/></svg>Vault &amp; Search</button>
+      <button type="button" class="nav" data-tab="ask"><svg><use href="#i-ask"/></svg>Ask &amp; Distill</button>
+      <button type="button" class="nav" data-tab="settings"><svg><use href="#i-settings"/></svg>Settings <small>Destinations &amp; BYOK</small></button>
+    </nav>
+    <div class="rail-bottom"><div class="plan"><span class="dot"></span><b id="plan">Free Starter</b></div><span id="usage">0 of 50 saves used</span><button type="button" data-price>View $9 lifetime Pro ↗</button></div>
+  </aside>
+  <main>
+    <header class="top"><div class="topline"><span>Workspace <b>/</b> <strong id="section-name">Save &amp; Sync</strong></span><small>v1.0.0 · Dream Bridge Labs LLC</small></div><div class="top-controls"><span class="mode"><i></i><span id="mode">Local workspace</span></span><strong id="top-quota">Free 0/50</strong><button id="top-license" type="button">Enter License</button></div></header>
+    <div class="content">
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <section id="panel-save" class="panel">
+        <p class="eyebrow">CAPTURE</p><h1>Save &amp; Sync<span>.</span></h1><p class="intro">Turn a public link into a searchable Markdown note you own.</p>
+        <div class="capture box"><div class="card-heading"><span class="icon-tile"><svg><use href="#i-link"/></svg></span><h2>Add a source</h2></div>
+          <form id="save-form"><label for="source">Source URL</label><div class="url-row"><input id="source" type="url" placeholder="https://example.com/article" required autocomplete="off"><button class="primary" type="submit">Save to vault <svg><use href="#i-arrow"/></svg></button></div></form>
+          <div class="example"><span>Try it first</span><button type="button" id="example">Explore a sample note <span>↗</span></button></div>
+        </div>
+        <div class="split"><div class="box compact"><span class="small-tag">PLAYLISTS</span><h2>Sync a collection</h2><p>Bring a public YouTube playlist into your vault. Each video gets its own note.</p><form id="sync-form"><label for="playlist">Playlist URL</label><input id="playlist" type="url" placeholder="https://www.youtube.com/playlist?list=…" required><button class="secondary" type="submit">Sync playlist <span>→</span></button></form></div>
+        <div class="box compact tone"><span class="small-tag">YOUR VAULT</span><div class="folder-art" aria-hidden="true"><i></i><i></i><i></i></div><h2 id="vault-count">0 saved notes</h2><p>Read, search, and revisit the sources behind your notes.</p><button class="textbtn" type="button" data-to="vault">Browse your vault →</button></div></div>
+      </section>
+      <section id="panel-vault" class="panel" hidden><p class="eyebrow">LIBRARY</p><h1>Vault &amp; Search<span>.</span></h1><p class="intro">Find a note by title, source, or the words inside it.</p>
+        <div class="box"><form id="search-form" class="inline-form"><label class="fill">Search your vault<input id="search" type="search" placeholder="Search full text"></label><button class="secondary" type="submit">Search</button></form><div class="library-head"><b id="result-count">Saved notes</b><button type="button" id="open-folder" class="textbtn">Open vault folder ↗</button></div><div id="results"></div></div>
+        <article id="note" class="box" hidden><p class="small-tag">MARKDOWN PREVIEW</p><h2 id="note-title"></h2><pre id="note-content"></pre><div class="actions"><button class="secondary" type="button" id="open-note">Open file ↗</button><button class="secondary" type="button" id="open-source">View source ↗</button></div></article>
+      </section>
+      <section id="panel-ask" class="panel" hidden><p class="eyebrow">RESEARCH</p><h1>Ask &amp; Distill<span>.</span></h1><p class="intro">Use your own model to work with the notes you’ve collected.</p>
+        <form class="box" id="research-form"><div class="card-heading"><span class="icon-tile"><svg><use href="#i-ask"/></svg></span><h2>Research your vault</h2><span class="protag">PRO</span></div>
+          <label>Tool<select id="research-tool"><option value="ask">Ask Your Vault</option><option value="summary">AI Summary</option><option value="video">Timestamped Video Highlights</option><option value="creator">Creator Distillation</option><option value="organize">Smart Organize</option><option value="undo">Undo Smart Organize</option></select></label>
+          <label id="query-label"><span id="query-title">Your question</span><textarea id="query" rows="3" placeholder="What do my notes say about…?"></textarea></label>
+          <label id="captions-label" hidden>Timestamped transcript (optional)<textarea id="captions" rows="4" placeholder="VTT, SRT, or [00:00] Opening remarks…"></textarea></label>
+          <p id="tool-tip" class="help"></p><button class="primary" type="submit" id="research-run">Ask your vault →</button></form>
+        <article id="answer" class="box" hidden><p class="small-tag">RESULT</p><pre id="answer-content"></pre></article>
+      </section>
+      <section id="panel-settings" class="panel" hidden><p class="eyebrow">PREFERENCES</p><h1>Settings<span>.</span></h1><p class="intro">Choose your destinations, connect a model, and manage your license.</p>
+        <form id="dest-form" class="box"><h2>Destinations</h2><label>Local Markdown vault<div class="field-row"><input id="library-folder" placeholder="Vault folder path"><button type="button" data-pick="library-folder" class="secondary">Choose…</button></div></label>
+          <label>Obsidian vault <span class="protag">PRO</span><div class="field-row"><input id="obsidian-folder" placeholder="Obsidian vault path"><button type="button" data-pick="obsidian-folder" class="secondary">Choose…</button></div></label>
+          <label>Notion integration token <span class="protag">PRO</span><input type="password" id="notion-token" autocomplete="off" placeholder="Optional · without a token, export importable files"></label><label>Notion data source ID<input id="notion-parent" placeholder="Data source ID shared with your integration"></label><p class="help">Share a data source with title, Savault ID (Text), and Source URL (URL) properties. Without a token, export local files for import.</p>
+          <div class="actions"><button type="submit" class="primary">Save destinations</button><button type="button" class="secondary" data-export="obsidian">Export to Obsidian</button><button type="button" class="secondary" data-export="notion">Export to Notion</button></div></form>
+        <form id="provider-form" class="box"><h2>Bring your own key <span class="protag">PRO</span></h2><label>Provider<select id="provider"><option value="offline">Offline extractive</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="openrouter">OpenRouter</option><option value="gemini">Gemini</option><option value="ollama">Ollama (local)</option></select></label><label>Model<input id="model" placeholder="Provider model name"></label><label>API key<input type="password" id="api-key" autocomplete="off" placeholder="Enter API key"></label><button type="submit" class="primary">Save provider</button></form>
+        <form id="license-form" class="box"><h2>Pro activation</h2><p>A lifetime license covers two devices and all v1.x updates.</p><label>License key<input id="license" autocomplete="off" placeholder="SVG1-…" required></label><div class="actions"><button class="primary" type="submit">Activate license</button><button class="textbtn" type="button" data-price>See $9 lifetime Pro ↗</button></div></form>
+      </section>
+    </div>
+  </main>
+  <dialog id="pricing"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><p class="eyebrow">PRO LIFETIME</p><h2>One payment. Your vault.</h2><p class="price">$9 <small>USD · one time</small></p><p class="upgrade-line">Upgrade to Savault Pro — $9 one-time lifetime license at <a id="pricing-link" href="https://yourdreamlab.net/apps/savault/#pricing">https://yourdreamlab.net/apps/savault/#pricing</a></p><p>Unlimited saves, Obsidian and Notion export, AI summaries, timestamped highlights, Ask Your Vault, Creator Distillation, reversible Smart Organize, and five BYOK providers.</p><p>For two devices. Includes v1.x updates.</p><div class="actions"><button id="buy" class="primary" type="button">Get Pro ↗</button><button class="secondary" id="enter-key" type="button">I have a key</button></div></dialog>
+</body></html>
