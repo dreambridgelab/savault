@@ -2,6 +2,24 @@
 
 Archive a public YouTube video, playlist or web article into a local folder of readable Markdown. Each note keeps its source URL, author, dates and tags. Search your vault for free. Keep the files in any editor.
 
+## Try the CLI
+
+Download and extract the [v1.0.0 CLI archive](https://github.com/dreambridgelab/savault/releases/download/v1.0.0/Savault-Global-CLI.zip). With Node.js 20.18.1 or later, run these commands inside its extracted package folder.
+
+```sh
+node bin/savault.js save https://www.iana.org/help/example-domains --out ./library
+node bin/savault.js save https://www.iana.org/domains/reserved --out ./library
+node bin/savault.js search domain --out ./library --html ./results.html
+```
+
+Open `./results.html` to follow either source, or open the saved `.md` files in `./library`.
+
+![Local Savault search report showing two saved IANA pages and their source URLs](docs/public-search.png)
+
+## Agent Skill
+
+The [savault-vault Skill](skills/savault-vault/SKILL.md) uses the installed CLI. Copy the full [Skill directory](skills/savault-vault/) into your agent's skills folder. Its [MIT license](skills/savault-vault/LICENSE) covers the files shipped in that directory. The CLI and desktop app have separate licensing. See the [release](https://github.com/dreambridgelab/savault/releases/tag/v1.0.0) for their distributions.
+
 **Free Starter** includes 50 cumulative distinct source saves and unlimited local searches. It needs no account. Saving the same source again updates its note and preserves your edits. **Savault Pro** costs USD 9 once for two devices. It unlocks unlimited saves, Obsidian and Notion export, summaries, timestamped highlights, citation-backed answers, creator studies, reversible organization and your choice of model. Lifetime access includes v1.x updates.
 
 ## Desktop
@@ -42,9 +60,8 @@ Obsidian export creates source callouts and a linked library index. The Notion f
 
 ```sh
 npm ci
-npm test
+npm run verify:cli
 npm start
-npm run smoke:desktop
 npm run build:win
 # On a native macOS runner
 npm run build:mac
