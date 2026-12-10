@@ -2,6 +2,8 @@
 
 Archive a public YouTube video, playlist or web article into a local folder of readable Markdown. Each note keeps its source URL, author, dates and tags. Search your vault for free. Keep the files in any editor.
 
+![Savault Global CLI v1.0.0 demo: archive public articles to local Markdown, open in Obsidian, search locally, and query with Claude Code or Cursor](docs/savault-demo.gif)
+
 ## Try the CLI
 
 Download and extract the [v1.0.0 CLI archive](https://github.com/dreambridgelab/savault/releases/download/v1.0.0/Savault-Global-CLI.zip). With Node.js 20.18.1 or later, run these commands inside its extracted package folder.
