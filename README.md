@@ -2,11 +2,11 @@
 
 Archive a public YouTube video, playlist or web article into a local folder of readable Markdown. Each note keeps its source URL, author, dates and tags. Search your vault for free. Keep the files in any editor.
 
-![Savault Global CLI v1.0.0 demo: archive public articles to local Markdown, open in Obsidian, search locally, and query with Claude Code or Cursor](docs/savault-demo.gif)
+![Savault Global CLI v1.0.1 demo: archive public articles to local Markdown, open in Obsidian, search locally, and query with Claude Code or Cursor](docs/savault-demo.gif)
 
 ## Try the CLI
 
-Download and extract the [v1.0.0 CLI archive](https://github.com/dreambridgelab/savault/releases/download/v1.0.0/Savault-Global-CLI.zip). With Node.js 20.18.1 or later, run these commands inside its extracted package folder.
+Download and extract the [v1.0.1 CLI archive](https://github.com/dreambridgelab/savault/releases/download/v1.0.1/Savault-Global-CLI.zip). With Node.js 20.18.1 or later, run these commands inside its extracted package folder.
 
 ```sh
 node bin/savault.js save https://www.iana.org/help/example-domains --out ./library
@@ -20,7 +20,7 @@ Open `./results.html` to follow either source, or open the saved `.md` files in 
 
 ## Agent Skill
 
-The [savault-vault Skill](skills/savault-vault/SKILL.md) uses the installed CLI. Copy the full [Skill directory](skills/savault-vault/) into your agent's skills folder. Its [MIT license](skills/savault-vault/LICENSE) covers the files shipped in that directory. The CLI and desktop app have separate licensing. See the [release](https://github.com/dreambridgelab/savault/releases/tag/v1.0.0) for their distributions.
+The [savault-vault Skill](skills/savault-vault/SKILL.md) uses the installed CLI. Copy the full [Skill directory](skills/savault-vault/) into your agent's skills folder. Its [MIT license](skills/savault-vault/LICENSE) covers the files shipped in that directory. The CLI and desktop app have separate licensing. See the [release](https://github.com/dreambridgelab/savault/releases/tag/v1.0.1) for their distributions.
 
 **Free Starter** includes 50 cumulative distinct source saves and unlimited local searches. It needs no account. Saving the same source again updates its note and preserves your edits. **Savault Pro** costs USD 9 once for two devices. It unlocks unlimited saves, Obsidian and Notion export, summaries, timestamped highlights, citation-backed answers, creator studies, reversible organization and your choice of model. Lifetime access includes v1.x updates.
 

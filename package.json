@@ -1,6 +1,6 @@
 {
   "name": "savault-global",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Archive YouTube and the web into source-linked local Markdown.",
   "author": "Dream Bridge Labs LLC <dreambridge1111@gmail.com>",

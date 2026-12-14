@@ -134,7 +134,7 @@ async function search(generation = invalidateSearch()) {
     const origin = document.createElement('small');
     try { origin.textContent = secureURL(item.url).hostname + ' ↗'; } catch { origin.textContent = 'Local Markdown'; }
     button.append(title, origin);
-    button.addEventListener('click', () => { showNote(item); $('note').scrollIntoView({ block: 'nearest' }); });
+    button.addEventListener('click', () => { list.querySelectorAll('.note-button.is-selected').forEach(el => el.classList.remove('is-selected')); button.classList.add('is-selected'); showNote(item); $('note').scrollIntoView({ block: 'nearest' }); });
     list.append(button);
   }
   if (!items.length) {

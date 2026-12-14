@@ -52,7 +52,7 @@ ipcMain.handle('vault:open-source', trusted(async (value) => {
 
 function createWindow() {
   const win = new BrowserWindow({ title: 'Savault Global', width: 1240, height: 830, minWidth: 390, minHeight: 550,
-    show: app.isPackaged || !process.argv.includes('--savault-headless'), backgroundColor: '#f5f5ef', autoHideMenuBar: true,
+    show: app.isPackaged || !process.argv.includes('--savault-headless'), backgroundColor: '#f6f7fc', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true, webviewTag: false },
   });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
